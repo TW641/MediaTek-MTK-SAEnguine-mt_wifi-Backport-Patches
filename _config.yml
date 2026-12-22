@@ -8,8 +8,8 @@ software_name: "MediaTek MT798x mt_wifi SAEnguine Modular Backport Patch Bundles
 operating_system: "ImmortalWrt / OpenWrt (Linux 5.4 & 6.12, MediaTek MT798x)"
 github_btn_title: "View verified SAEnguine mt_wifi backport patch bundles on GitHub"
 url: "https://tw641.github.io"
-baseurl: "/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches"
-github_url: "https://github.com/TW641/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches"
+baseurl: "/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches"
+github_url: "https://github.com/TW641/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches"
 
 markdown: kramdown
 kramdown:
