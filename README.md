@@ -1,11 +1,11 @@
-# [MediaTek MT798x `mt_wifi` SAEnguine Wi-Fi Vulnerabilities — Modular Backport Patch Bundles (`v7.6.7.2` / `v7.6.7.3`)](https://tw641.github.io/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches/)
+# [MediaTek MT798x `mt_wifi` SAEnguine Wi-Fi Vulnerabilities — Modular Backport Patch Bundles (`v7.6.7.2` / `v7.6.7.3`)](https://tw641.github.io/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches/)
 
 > [!IMPORTANT]
 > **商務與技術合作洽談（僅限研發與商務合作）：** 如果您有樣機寄送、樣機實測、外部研發、開發協作、開箱測試、深入評測、業務合作、商業合作或夥伴關係等相關需求，可透過我於 GitHub 公開之 Email 聯絡我（組織：[https://github.com/TW641](https://github.com/TW641)｜個人：[https://github.com/TWShiyuLiou1997](https://github.com/TWShiyuLiou1997)）。
 >
 > **Business & Technical Collaboration Inquiries (R&D & Commercial Only):** If you have needs related to hardware sample shipping, hands-on sample testing, external R&D, development collaboration, unboxing tests, in-depth technical reviews, business or commercial cooperation, or strategic partnerships, please reach out via the public email listed on my GitHub profiles (Organization: [https://github.com/TW641](https://github.com/TW641)｜Personal: [https://github.com/TWShiyuLiou1997](https://github.com/TWShiyuLiou1997)).
 
-**[English](#why-this-repository-exists)** | **[Vendor Impact (GL.iNet v4.11.5)](#real-world-vendor-impact-and-timeline)** | **[繁體中文完整說明](#繁體中文完整說明)** | **[Companion Automated Firmware Builder (GL-MT6000 / Flint 2)](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-xiaomi-ax3000t-immortalwrt-hanwckf-firmware-build)**
+**[English](#why-this-repository-exists)** | **[Vendor Impact (GL.iNet v4.11.5)](#real-world-vendor-impact-and-timeline)** | **[繁體中文完整說明](#繁體中文完整說明)** | **[Companion Automated Firmware Builder (GL-MT6000 / Flint 2)](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-ImmortalWrt-Builder)**
 
 > **Patch-only, CI-verified, 0-fuzz / 0-offset modular security patch bundles** addressing the **SAEnguine MediaTek Wi-Fi vulnerabilities** (plus Fortify memory safety, RRM `snprintf` read overflow, QoS frame validation, and header-translated RX port-security fixes) across **3 major ImmortalWrt/OpenWrt MT798x trees** and **Linux Kernels 5.4 & 6.12**.
 
@@ -73,13 +73,13 @@ For a completely clean, unmixed **`v7.6.7.2`** driver stack on MT7986 (zero `7.6
 - **`conninfra`**: `mt79xx_conninfra_20231229-f2fa25.tar.xz`
 - **`warp`**: `warp_20231229-5f71ec.tar.xz`
 
-> **Note on `chasey-dev` (`25.12`) `warp`**: Upstream commit `3c3d16d` updated `package/mtk/drivers/warp/Makefile` to `warp_20250408-5f71ec.tar.xz` (firmware & utility binary update for SDK `7.6.7.3`). Our [companion GL-MT6000 automated firmware builder](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-xiaomi-ax3000t-immortalwrt-hanwckf-firmware-build) supports aligning `warp` back to `20231229-5f71ec` (with automated tarball diff auditing, Linux 6.12 patch dry-run verification, and `PKG_HASH` synchronization) or keeping upstream `20250408-5f71ec` selectable at workflow dispatch time.
+> **Note on `chasey-dev` (`25.12`) `warp`**: Upstream commit `3c3d16d` updated `package/mtk/drivers/warp/Makefile` to `warp_20250408-5f71ec.tar.xz` (firmware & utility binary update for SDK `7.6.7.3`). Our [companion GL-MT6000 automated firmware builder](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-ImmortalWrt-Builder) supports aligning `warp` back to `20231229-5f71ec` (with automated tarball diff auditing, Linux 6.12 patch dry-run verification, and `PKG_HASH` synchronization) or keeping upstream `20250408-5f71ec` selectable at workflow dispatch time.
 
 ---
 
 ## Quick Start: Modular Drop-In Usage
 
-Download the matching bundle from **[Releases](https://github.com/TW641/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches/releases)** and verify against `sha256sum.txt` before extracting.
+Download the matching bundle from **[Releases](https://github.com/TW641/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches/releases)** and verify against `sha256sum.txt` before extracting.
 
 ### Option A: `hanwckf` (`openwrt-21.02`) or `Yuzhii0718` (`openwrt-21.02`)
 
@@ -87,7 +87,7 @@ Download the matching bundle from **[Releases](https://github.com/TW641/MediaTek
 # Example shown for hanwckf (for Yuzhii0718, swap TAG & ARCHIVE accordingly)
 TAG="v7.6.7.2-hanwckf-k5.4.284-07a9d298"
 ARCHIVE="mt_wifi-7.6.7.2-hanwckf-patches-7673.tar.gz"
-BASE_URL="https://github.com/TW641/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches/releases/download/${TAG}"
+BASE_URL="https://github.com/TW641/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches/releases/download/${TAG}"
 
 # 1. Point mt_wifi & warp Makefiles to the 7.6.7.2 tarballs (retaining the 7673 Kconfig shell)
 sed -i 's/mt79xx_20250408-705eb4.tar.xz/mt79xx_20231229-4012a0.tar.xz/g' package/mtk/drivers/mt_wifi/Makefile
@@ -110,7 +110,7 @@ rm -f "/tmp/${ARCHIVE}" /tmp/sha256sum.txt
 ```bash
 TAG="v7.6.7.2-chasey-dev-k6.12.118-6b6cb497"
 ARCHIVE="mt_wifi-7.6.7.2-chasey-dev-patches-7672.tar.gz"
-BASE_URL="https://github.com/TW641/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches/releases/download/${TAG}"
+BASE_URL="https://github.com/TW641/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches/releases/download/${TAG}"
 
 curl -fsSL "${BASE_URL}/sha256sum.txt" -o /tmp/sha256sum.txt
 curl -fsSL "${BASE_URL}/${ARCHIVE}" -o "/tmp/${ARCHIVE}"
@@ -126,7 +126,7 @@ rm -f "/tmp/${ARCHIVE}" /tmp/sha256sum.txt
 
 ### Rebuilding Bundles via GitHub Actions
 
-Run [`https://github.com/TW641/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches/blob/main/.github/workflows/build-mt_wifi-7.6.7.2-patch-bundles.yml`](https://github.com/TW641/MediaTek-MTK-SAEnguine-Wi-Fi-vulnerabilities-mt_wifi-backport-patches/blob/main/.github/workflows/build-mt_wifi-7.6.7.2-patch-bundles.yml) manually (`workflow_dispatch`):
+Run [`https://github.com/TW641/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches/blob/main/.github/workflows/build-mt_wifi-7.6.7.2-patch-bundles.yml`](https://github.com/TW641/MediaTek-MTK-SAEnguine-mt_wifi-Backport-Patches/blob/main/.github/workflows/build-mt_wifi-7.6.7.2-patch-bundles.yml) manually (`workflow_dispatch`):
 
 * **`target`**: `all`, `hanwckf`, `yuzhii0718`, or `chasey-dev`
 * **`ref_mode`**: `pinned` (exact verified baseline commits above) or `latest` (current upstream branch HEAD)
@@ -169,7 +169,7 @@ Every Release asset is generated and verified automatically via GitHub Actions:
 
 * **Vulnerability Disclosure**: [SAEnguine: WiFi Auth Bypass (and more) on MediaTek Routers](https://subjective.work/blog/saenguine/en.html)
 * **Original Author PoC Reference**: [`~paravoid/mtpoc`](https://git.sr.ht/~paravoid/mtpoc/commit/7db9974192d85d53ad88039c35a402eb7680ed8b) (commit `7db9974192d85d53ad88039c35a402eb7680ed8b` — *linked for research traceability only; exploit/PoC code is intentionally not hosted in this defensive patch repository*)
-* **Automated GL-MT6000 (Flint 2) Firmware Builder (One-Click Consumption of These Bundles)**: [TW641/GL.iNet-GL-MT6000-Flint-2-xiaomi-ax3000t-immortalwrt-hanwckf-firmware-build](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-xiaomi-ax3000t-immortalwrt-hanwckf-firmware-build)
+* **Automated GL-MT6000 (Flint 2) Firmware Builder (One-Click Consumption of These Bundles)**: [TW641/GL.iNet-GL-MT6000-Flint-2-ImmortalWrt-Builder](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-ImmortalWrt-Builder)
 * **Upstream ImmortalWrt / OpenWrt Maintainers**: [`hanwckf`](https://github.com/hanwckf/immortalwrt-mt798x), [`Yuzhii0718`](https://github.com/Yuzhii0718/immortalwrt-mt798x-hanwckf), and [`chasey-dev`](https://github.com/chasey-dev/immortalwrt-mt798x-rebase)
 
 ---
@@ -200,6 +200,6 @@ This repository **does not host or redistribute MediaTek's proprietary SDK tarba
 * **Linux 5.4 (`openwrt-21.02`) 向下移植實編通過**：[Yuzhii0718 PR #11](https://github.com/Yuzhii0718/immortalwrt-mt798x-hanwckf/pull/11)（於 GL-MT6000 `mediatek/mt7986` 完成完整韌體編譯）。
 * **Linux 6.12.118 (`25.12`) 向下移植實編通過**：[chasey-dev PR #161](https://github.com/chasey-dev/immortalwrt-mt798x-rebase/pull/161)（全數 16 支修補 C 檔案編譯為 `.o` 並乾淨連結為 `mt_wifi.ko`；該 PR 僅因上游規劃於下一版移除 `7.6.7.2` 而關閉，非補丁技術問題，完整 patch 與驗證紀錄仍保留於頁面）。
 * **社群追蹤與原廠論壇脈絡**：[chasey-dev Issue #157](https://github.com/chasey-dev/immortalwrt-mt798x-rebase/issues/157)、GL.iNet 論壇確認開源驅動 `v4.11.x-op25` 不受影響（[#73842/51](https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842/51)）與閉源機型修補評估（[#73842/32](https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842/32)、[#73842/54](https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842/54)）。
-* **一鍵雲端自動化編譯（GL-MT6000 / Flint 2 專用）**：如需直接將本倉庫 Release 補丁包導入 GitHub Actions 一鍵產出純血 `7.6.7.2` 三件套韌體，請前往連動倉庫 **[TW641/GL.iNet-GL-MT6000-Flint-2-xiaomi-ax3000t-immortalwrt-hanwckf-firmware-build](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-xiaomi-ax3000t-immortalwrt-hanwckf-firmware-build)**。
+* **一鍵雲端自動化編譯（GL-MT6000 / Flint 2 專用）**：如需直接將本倉庫 Release 補丁包導入 GitHub Actions 一鍵產出純血 `7.6.7.2` 三件套韌體，請前往連動倉庫 **[TW641/GL.iNet-GL-MT6000-Flint-2-ImmortalWrt-Builder](https://github.com/TW641/GL.iNet-GL-MT6000-Flint-2-ImmortalWrt-Builder)**。
 
 > **法律與純補丁聲明**：本倉庫採純防禦性 `.patch` 發布模式，**不託管 MediaTek 閉源壓縮包、第三方漏洞攻擊驗證腳本（PoC）或轉載原文**，請自上述官方上游倉庫取得基礎驅動壓縮包後套用本專案補丁。
